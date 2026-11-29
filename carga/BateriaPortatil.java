@@ -15,7 +15,7 @@ public class BateriaPortatil implements Carregavel {
             throw new CentroRecursosException("A carga inicial deve ser entre 0 e 100 por cento");
         }
         
-        this.codigo = codigo;
+        this.codigo = codigo.trim();
         this.carga = carga;
     }
 
@@ -35,7 +35,7 @@ public class BateriaPortatil implements Carregavel {
         }
 
         int intervalo = t / 2;
-        double acrescimo = intervalo * 5;
+        double acrescimo = (double) intervalo * 5;
 
         carga += acrescimo;
 

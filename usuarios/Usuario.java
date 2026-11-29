@@ -10,10 +10,10 @@ public abstract class Usuario {
     private LocalDate dataUltimaAtualizacao;
 
     public Usuario(String nome, String matricula) throws CentroRecursosException {
-        if(nome == null){
+        if(nome == null || nome.isBlank()){
             throw new CentroRecursosException("O nome do usuário não pode ser vazio");
         }
-        if(matricula == null){
+        if(matricula == null || matricula.isBlank()){
             throw new CentroRecursosException("A matrícula do usuário não pode ser vazia");
         }
         this.nome = nome;

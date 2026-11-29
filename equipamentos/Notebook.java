@@ -27,7 +27,7 @@ public class Notebook extends Equipamento implements Carregavel {
         return prazo;
     }
     private void validacaoDeCarga(double carga) throws CentroRecursosException {
-        if (carga < 0 || carga > 100) {
+        if (carga < 0 || carga > 100 || Double.isNaN(carga)) {
             throw new CentroRecursosException("carga fora do Limite(de 0 a 100)");
         }
     }
@@ -37,7 +37,7 @@ public class Notebook extends Equipamento implements Carregavel {
         if (t <= 0) {
             throw new CentroRecursosException("o tempo é invalido(adicione um valor positivo e inteiro)");
         }
-        int ganho = (t / 2) * taxaDeCarga;
+        double ganho = (t / 2) * (double) taxaDeCarga;
         carga += ganho;
         carga = Math.min(carga, 100);
     }
