@@ -1,24 +1,94 @@
 package centro;
 
+import java.time.LocalDate;
+
+import equipamentos.Equipamento;
+import excessoes.CentroRecursosException;
+import usuarios.Usuario;
+
 public class Emprestimo {
-    // TODO: guardar o usuario vinculado ao emprestimo.
-    // TODO: guardar o equipamento vinculado ao emprestimo.
-    // TODO: guardar a data de retirada.
-    // TODO: guardar a data prevista para devolucao.
-    // TODO: guardar a data efetiva de devolucao.
-    //       Enquanto ela estiver vazia, o emprestimo continua em aberto.
+    private final Usuario usuario;
+    private final Equipamento equipamento;
+    private final LocalDate dataRetirada;
+    private final LocalDate dataDevolucaoPrev;
+    private LocalDate dataDevolucaoEfe;
 
-    // TODO: criar o emprestimo com usuario, equipamento e data de retirada.
-    // TODO: calcular a data prevista somando o prazo do equipamento a data de retirada.
+    public Emprestimo(Usuario usuario, Equipamento equipamento, LocalDate dataRetirada) throws CentroRecursosException{
+        if (dataRetirada == null){
+            throw new CentroRecursosException("A data nao pode ser nula");
+        }
 
-    // TODO: consultar o usuario vinculado ao emprestimo.
-    // TODO: consultar o equipamento vinculado ao emprestimo.
-    // TODO: consultar a data de retirada.
-    // TODO: consultar a data prevista de devolucao.
-    // TODO: consultar a data efetiva de devolucao.
-    // TODO: informar se o emprestimo esta em aberto.
+        if (equipamento == null){
+            throw new CentroRecursosException("Campo equipamento vazio");
+        }
 
-    // TODO: registrar devolucao apenas se a data efetiva nao for anterior a retirada.
-    // TODO: calcular os dias de atraso pela diferenca entre a data efetiva e a prevista.
-    // TODO: retornar zero dias de atraso quando a devolucao ocorrer na data prevista ou antes dela.
+        if (usuario == null){
+            throw new CentroRecursosException("Campo usuario vazio");
+        }
+
+        this.dataRetirada = dataRetirada;
+        this.dataDevolucaoPrev = dataRetirada.plusDays(equipamento.getPrazo());
+        this.usuario = usuario;
+        this.equipamento = equipamento;
+        this.dataDevolucaoEfe = null;
+    }
+
+    // Retorna se o emprestimo ainda esta aberto
+    public boolean isAberto(){
+        if (dataDevolucaoEfe == null){
+            return true;
+        }
+
+        return false;
+    }
+
+    // Consultas
+    public Usuario cUsuarioEmprest(){
+        return usuario;
+    }
+
+    public Equipamento cEquipaEmprest(){
+        return equipamento;
+    }
+
+    public LocalDate cDataRetirada(){
+        return dataRetirada;
+    }
+
+    public LocalDate cDevolucaoPrev(){
+        return dataDevolucaoPrev;
+    }
+
+    public LocalDate cDevolucaoEfe(){
+        return dataDevolucaoEfe;
+    }
+
+    // Registros
+    public void registDevo(LocalDate dataEfe) throws CentroRecursosException{
+        if (dataEfe == null){
+            throw new CentroRecursosException("A data de devolucao nao pode ser nula");
+        }
+
+        if (!isAberto()){
+            throw new CentroRecursosException("A devolucao do emprestimo ja foi realizada");
+        }
+
+        if (dataEfe.isBefore(dataRetirada)){
+            throw new CentroRecursosException("A devolucao nao pode ser anterior a retirada");
+        }
+
+        this.dataDevolucaoEfe = dataEfe;
+    }
+
+    public int cDiasAtraso() throws CentroRecursosException{
+        if (isAberto()){
+            throw new CentroRecursosException("O emprestimo ainda esta aberto");
+        }
+
+        if (!dataDevolucaoEfe.isAfter(dataDevolucaoPrev)){
+            return 0;
+        }
+
+        return (int) (dataDevolucaoEfe.toEpochDay() - dataDevolucaoPrev.toEpochDay());
+    }
 }
