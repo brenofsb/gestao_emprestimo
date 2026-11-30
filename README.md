@@ -111,3 +111,9 @@ Praticar modelagem orientada a objetos em um sistema com vários pacotes: classe
 - O código de patrimônio é um `double`, então aceita valores com casas decimais.
 - Nome, marca e modelo dos equipamentos não são validados contra texto vazio.
 - Não há listagem geral nem histórico de empréstimos, só consultas pontuais.
+
+## Colaboradores
+- Breno Ferreira Santos Borges — [@brenofsb](https://github.com/brenofsb)
+- Yan Barreto Guedes Vieira — [@Yan-Barreto](https://github.com/Yan-Barreto)
+- Matheus Peixoto Souza — [@peixoto020](https://github.com/peixoto020)
+- João Miguel de Jesus Santos — [@JMiguel1903](https://github.com/JMiguel1903)
